@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gloria 💗</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-dark:#22070c;
+    --wine:#3a0f1c;
+    --wine-light:#57202f;
+    --gold:#cda255;
+    --gold-light:#ecd2a0;
+    --blush:#e7abae;
+    --ivory:#f7eee1;
+    --ivory-dim:#cdb6ac;
+    --leaf:#7a8c5e;
+    --shadow: 0 20px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--wine-dark);
+    color:var(--ivory);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+  .script{font-family:'Parisienne',cursive; font-weight:400;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    font-size:.7rem;
+    color:var(--gold);
+  }
+  section{position:relative; padding:min(14vw,7rem) 6vw; max-width:1100px; margin:0 auto;}
+  ::selection{background:var(--gold); color:var(--wine-dark);}
+
+  /* ---------- background texture ---------- */
+  .bg-texture{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(205,162,85,.08), transparent 55%),
+      radial-gradient(ellipse at 85% 30%, rgba(231,171,174,.07), transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(205,162,85,.06), transparent 55%);
+  }
+
+  /* ---------- floating petals ---------- */
+  #petals{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;}
+  .petal{
+    position:absolute; top:-5vh; opacity:.75;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); }
+  }
+
+  /* ---------- cover screen ---------- */
+  #cover{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 40%, var(--wine) 0%, var(--wine-dark) 70%);
+    transition:opacity 1.1s ease, visibility 1.1s ease;
+  }
+  #cover.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+  .cover-inner{text-align:center; padding:2rem;}
+  .cover-emblem{width:96px; height:96px; margin:0 auto 1.6rem; opacity:.9;}
+  .cover-inner .eyebrow{margin-bottom:.6rem; display:block;}
+  .cover-inner h1{
+    font-size:clamp(2.4rem,8vw,3.8rem);
+    color:var(--gold-light);
+    margin:0 0 .3rem;
+    font-style:italic;
+    font-weight:500;
+  }
+  .cover-sub{color:var(--ivory-dim); font-size:.9rem; margin-bottom:2.4rem; letter-spacing:.05em;}
+  .seal{
+    width:118px; height:118px; border-radius:50%;
+    border:1px solid var(--gold);
+    background:linear-gradient(160deg, var(--wine-light), var(--wine));
+    color:var(--gold-light);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto; cursor:pointer;
+    box-shadow:var(--shadow), inset 0 0 0 1px rgba(205,162,85,.25);
+    transition:transform .4s ease, box-shadow .4s ease;
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  .seal:hover{transform:scale(1.05); box-shadow:0 0 40px rgba(205,162,85,.35), var(--shadow);}
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(205,162,85,.25), var(--shadow); }
+    50%{ box-shadow:0 0 0 14px rgba(205,162,85,0), var(--shadow); }
+  }
+
+  /* ---------- hero ---------- */
+  #hero{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+  #hero .eyebrow{margin-bottom:1rem;}
+  #hero .name{
+    font-size:clamp(2.6rem,9vw,4.6rem);
+    color:var(--blush);
+    font-style:italic; font-weight:500; margin:0 0 .5rem;
+  }
+  .big-seven{
+    font-size:clamp(7rem,28vw,13rem);
+    line-height:.85;
+    color:var(--gold);
+    margin:.2rem 0;
+    text-shadow:0 0 60px rgba(205,162,85,.25);
+  }
+  #hero .years-label{
+    font-size:clamp(1.1rem,3vw,1.6rem);
+    color:var(--ivory);
+    font-style:italic;
+    margin-top:-.6rem;
+  }
+  .date-range{
+    margin-top:1.6rem; color:var(--ivory-dim); font-size:.85rem; letter-spacing:.15em;
+  }
+  .counter{
+    margin-top:2.2rem; display:flex; gap:1.4rem; flex-wrap:wrap; justify-content:center;
+  }
+  .counter .unit{text-align:center; min-width:64px;}
+  .counter .num{
+    font-family:'Cormorant Garamond',serif; font-size:2.1rem; color:var(--gold-light); font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+  .counter .lbl{font-size:.62rem; letter-spacing:.15em; text-transform:uppercase; color:var(--ivory-dim);}
+  .counter-note{margin-top:1rem; font-size:.78rem; color:var(--ivory-dim); font-style:italic;}
+  .scroll-cue{margin-top:3.5rem; font-size:1.4rem; color:var(--gold); animation:bob 2.2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(10px);}}
+
+  /* ---------- section headings ---------- */
+  .head{text-align:center; margin-bottom:3rem;}
+  .head h2{font-size:clamp(2rem,5vw,2.8rem); font-style:italic; color:var(--gold-light); margin:.3rem 0 .5rem; font-weight:500;}
+  .head p{color:var(--ivory-dim); font-size:.95rem; margin:0;}
+  .divider{width:46px; height:1px; background:var(--gold); margin:0 auto 1.2rem; opacity:.6;}
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.8rem 1.4rem;
+    margin-top:1rem;
+  }
+  .polaroid{
+    background:var(--ivory); padding:.7rem .7rem 1.6rem; border-radius:2px;
+    box-shadow:var(--shadow);
+    transform:rotate(var(--r,0deg));
+    transition:transform .35s ease;
+  }
+  .polaroid:hover{transform:rotate(0deg) scale(1.04); z-index:2;}
+  .polaroid:nth-child(odd){--r:-3deg;}
+  .polaroid:nth-child(even){--r:2.5deg;}
+  .polaroid:nth-child(3n){--r:-2deg;}
+  .photo-slot{
+    aspect-ratio:1/1.05; width:100%; border-radius:1px;
+    background:
+      linear-gradient(150deg, var(--wine-light), var(--wine) 60%, var(--wine-dark));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); font-size:1.8rem; opacity:.7;
+    overflow:hidden;
+  }
+  .photo-slot img{
+    width:100%; height:100%; display:block;
+    object-fit:cover; opacity:1;
+  }
+  .polaroid p{
+    font-family:'Cormorant Garamond',serif; font-style:italic; color:#3a2a2a;
+    text-align:center; margin:.7rem 0 0; font-size:.85rem;
+  }
+
+  /* ---------- letter ---------- */
+  .letter-card{
+    background:linear-gradient(170deg, var(--wine), var(--wine-dark));
+    border:1px solid rgba(205,162,85,.25);
+    border-radius:6px;
+    padding:clamp(1.8rem,5vw,3.6rem);
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .letter-card::before{
+    content:'❦'; position:absolute; top:-22px; left:50%; transform:translateX(-50%);
+    background:var(--wine-dark); color:var(--gold); font-size:1.4rem; padding:0 .6rem;
+  }
+  .letter-body{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.05rem,2.4vw,1.28rem);
+    line-height:1.85; color:var(--ivory);
+  }
+  .letter-body p{margin:0 0 1.3rem;}
+  .drop-cap::first-letter{
+    font-size:3.4rem; float:left; line-height:.75; padding-right:.12em; padding-top:.06em;
+    color:var(--gold-light); font-style:normal; font-weight:600;
+  }
+  .letter-sign{
+    text-align:right; margin-top:1.6rem; font-size:1.9rem; color:var(--blush);
+  }
+
+  /* ---------- reasons / vine ---------- */
+  .vine-wrap{display:flex; gap:2.4rem; align-items:flex-start;}
+  .vine-svg{flex:0 0 46px; display:none;}
+  .cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1.1rem; flex:1;
+  }
+  .flip{ perspective:1000px; height:190px; }
+  .flip-inner{
+    position:relative; width:100%; height:100%; transition:transform .7s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d; cursor:pointer;
+  }
+  .flip.flipped .flip-inner{transform:rotateY(180deg);}
+  .face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1rem;
+  }
+  .face.front{
+    background:linear-gradient(160deg, var(--wine-light), var(--wine));
+    border:1px solid rgba(205,162,85,.3);
+  }
+  .face.front .yr{font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold-light); font-size:1.7rem;}
+  .face.front .bud{font-size:1.6rem; margin-bottom:.4rem;}
+  .face.front .tap{font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ivory-dim); margin-top:.5rem;}
+  .face.back{
+    background:linear-gradient(160deg, var(--blush), #d68f92);
+    color:var(--wine-dark); transform:rotateY(180deg);
+    font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; line-height:1.4;
+  }
+
+  /* ---------- wheel ---------- */
+  .wheel-area{display:flex; flex-direction:column; align-items:center; gap:1.6rem;}
+  .wheel-holder{position:relative; width:min(320px,80vw); aspect-ratio:1/1;}
+  .pointer{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent;
+    border-top:22px solid var(--gold); z-index:3;
+  }
+  #wheel{
+    width:100%; height:100%; border-radius:50%; display:block;
+    box-shadow:0 0 0 6px var(--wine-dark), 0 0 0 8px var(--gold), var(--shadow);
+    transition:transform 4.2s cubic-bezier(.15,.75,.15,1);
+  }
+  .spin-btn{
+    font-family:'Jost',sans-serif; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem;
+    background:transparent; color:var(--gold-light); border:1px solid var(--gold);
+    padding:.9rem 2rem; border-radius:30px; cursor:pointer; transition:.3s;
+  }
+  .spin-btn:hover{background:var(--gold); color:var(--wine-dark);}
+  .spin-btn:disabled{opacity:.5; cursor:default; background:transparent; color:var(--gold-light);}
+  .result{
+    min-height:2.4rem; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.4rem;
+    color:var(--gold-light); text-align:center;
+  }
+
+  /* ---------- closing ---------- */
+  #closing{text-align:center;}
+  #closing h2{
+    font-size:clamp(2.2rem,7vw,3.4rem); font-style:italic; color:var(--gold-light); margin-bottom:1rem;
+  }
+  .quote{
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.2rem,3vw,1.6rem);
+    color:var(--blush); max-width:600px; margin:1.6rem auto; line-height:1.6;
+  }
+  .final-sign{margin-top:2.2rem; font-size:2.4rem; color:var(--gold-light);}
+  .final-sub{color:var(--ivory-dim); font-size:.8rem; margin-top:.4rem; letter-spacing:.1em;}
+  footer{text-align:center; padding:2.5rem 1rem 3.5rem; color:var(--ivory-dim); font-size:.72rem; letter-spacing:.1em;}
+
+  @media(min-width:820px){
+    .vine-svg{display:block;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-texture"></div>
+<div id="petals"></div>
+
+<!-- ============ COVER ============ -->
+<div id="cover">
+  <div class="cover-inner">
+    <svg class="cover-emblem" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="49" stroke="#cda255" stroke-width="1" opacity=".5"/>
+      <g fill="#e7abae">
+        <circle cx="50" cy="30" r="7"/><circle cx="50" cy="70" r="7"/>
+        <circle cx="32" cy="50" r="7"/><circle cx="68" cy="50" r="7"/>
+      </g>
+      <circle cx="50" cy="50" r="8" fill="#cda255"/>
+    </svg>
+    <span class="eyebrow">A little something for</span>
+    <h1>Gloria</h1>
+    <p class="cover-sub">from your Jini, with seven years of love</p>
+    <div class="seal" id="openBtn">Open<br>Gift</div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <span class="eyebrow">Happy Anniversary</span>
+  <h1 class="name">Gloria</h1>
+  <div class="big-seven serif">7</div>
+  <div class="years-label">years of us</div>
+  <div class="date-range">26 · 08 · 2019&nbsp; &mdash; &nbsp;26 · 08 · 2026</div>
+
+  <div class="counter" id="counter">
+    <div class="unit"><div class="num" id="c-y">0</div><div class="lbl">Years</div></div>
+    <div class="unit"><div class="num" id="c-d">0</div><div class="lbl">Days</div></div>
+    <div class="unit"><div class="num" id="c-h">0</div><div class="lbl">Hrs</div></div>
+    <div class="unit"><div class="num" id="c-m">0</div><div class="lbl">Min</div></div>
+    <div class="unit"><div class="num" id="c-s">0</div><div class="lbl">Sec</div></div>
+  </div>
+  <div class="counter-note">together, and still counting &mdash; every second of it</div>
+  <div class="scroll-cue">↓</div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="head">
+    <div class="divider"></div>
+    <h2>Our Moments</h2>
+    <p>seven years, a thousand little memories</p>
+  </div>
+  <div class="gallery">
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.29 PM.jpeg" alt="Our memory 1" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.30 PM (1).jpeg" alt="Our memory 2" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.30 PM.jpeg" alt="Our memory 3" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.31 PM (1).jpeg" alt="Our memory 4" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.31 PM (2).jpeg" alt="Our memory 5" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.31 PM.jpeg" alt="Our memory 6" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.32 PM (1).jpeg" alt="Our memory 7" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.32 PM (2).jpeg" alt="Our memory 8" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.32 PM (3).jpeg" alt="Our memory 9" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.32 PM.jpeg" alt="Our memory 10" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.33 PM (1).jpeg" alt="Our memory 11" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.33 PM (2).jpeg" alt="Our memory 12" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.33 PM.jpeg" alt="Our memory 13" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.34 PM (1).jpeg" alt="Our memory 14" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.34 PM (2).jpeg" alt="Our memory 15" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.34 PM.jpeg" alt="Our memory 16" loading="lazy"></div><p>Our memory</p></div>
+    <div class="polaroid"><div class="photo-slot"><img src="WhatsApp Image 2026-08-25 at 2.17.35 PM.jpeg" alt="Our memory 17" loading="lazy"></div><p>Our memory</p></div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section id="letter">
+  <div class="head">
+    <div class="divider"></div>
+    <h2>A Letter For You</h2>
+    <p>open when you have a quiet moment, vavee</p>
+  </div>
+  <div class="letter-card">
+    <div class="letter-body">
+      <p class="drop-cap">Happy 7th year anniversary vavee,</p>
+      <p>Firstly, happy 7th-year anniversary, vaveee. Love you soooooo much. I've been with you for all these years, and I'm happy for your single happiness and success. And there have been many ups and downs between us, and we fixed them every time. Thank you for forgiving my mistakes and loving me soo much. Ummah. I don't know what to say. You are my forever love 🫶🏻. You are the beautiful girl in my life and the love of my life. And I want to marry you and have a great life with you. I like to spend my life with you; we can spend more and more happy moments 🥹🥹. And I'm sorry for the mistakes that I've made to you. I love you more than anything in my entire existence 🫶🏻🥹.</p>
+      <p>I want to marry you as soon as possible 🤍. I'm here for you 😍🫶🏻. I'd like to help you achieve your goals and dreams. And once again, happy anniversary, bab 💗. Love you soooo much, vavee. Ummaaahhh.</p>
+    </div>
+    <div class="letter-sign script">By your Jini 😘</div>
+  </div>
+</section>
+
+<!-- ============ 7 REASONS ============ -->
+<section id="reasons">
+  <div class="head">
+    <div class="divider"></div>
+    <h2>Seven Years, Seven Reasons</h2>
+    <p>tap a bloom to read one</p>
+  </div>
+  <div class="vine-wrap">
+    <svg class="vine-svg" viewBox="0 0 46 900" preserveAspectRatio="none" id="vine">
+      <path d="M23 0 C 5 100, 41 200, 23 300 S 5 500, 23 600 S 41 800, 23 900"
+            stroke="#57202f" stroke-width="2" fill="none"/>
+      <!-- buds injected by JS-positioned circles below, static fallback -->
+    </svg>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ============ WHEEL ============ -->
+<section id="wheel-section">
+  <div class="head">
+    <div class="divider"></div>
+    <h2>Our Next Date Night</h2>
+    <p>can't decide what's next? let fate pick 🍃</p>
+  </div>
+  <div class="wheel-area">
+    <div class="wheel-holder">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="320" height="320"></canvas>
+    </div>
+    <button class="spin-btn" id="spinBtn">Spin the Wheel</button>
+    <div class="result" id="wheelResult"></div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section id="closing">
+  <div class="divider"></div>
+  <h2>Happy 7th Anniversary, Gloria</h2>
+  <p class="quote">"I want to marry you as soon as possible &mdash; I'm here for you, I'd like to help you achieve your goals and dreams."</p>
+  <div class="final-sign script">With all my love, Jini 💗</div>
+  <div class="final-sub">Ummaaahhh 😘</div>
+</section>
+
+<footer>MADE WITH LOVE, FOR OUR SEVEN YEARS &mdash; AND EVERY ONE STILL TO COME</footer>
+
+<script>
+/* ================= EDIT ZONE =================
+   Change these to personalize easily.
+================================================= */
+const START_DATE = new Date(2019, 7, 26, 0, 0, 0); // Aug is month index 7
+
+const REASONS = [
+  { yr:"Year 1", text:"The year I realized your laugh was my favorite sound in the world." },
+  { yr:"Year 2", text:"You believed in my dreams before I fully believed in them myself." },
+  { yr:"Year 3", text:"Every hard day got softer the moment I heard your voice." },
+  { yr:"Year 4", text:"You forgive so easily, and love so fiercely. I don't take that for granted." },
+  { yr:"Year 5", text:"You make ordinary days feel like something worth remembering." },
+  { yr:"Year 6", text:"Your strength, quietly, is one of the things I admire most about you." },
+  { yr:"Year 7", text:"And now, seven years in, I want forever with you \u2014 all of it." }
+];
+
+const DATE_IDEAS = [
+  "Movie Marathon 🎬", "Sunset Beach Walk 🌅", "Cook Together 🍳",
+  "Stargazing Night ⭐", "Karaoke Night 🎤", "Picnic Date 🧺",
+  "Surprise Road Trip 🚗", "Slow Dance at Home 💃"
+];
+/* =============================================== */
+
+// ---- cover open ----
+document.getElementById('openBtn').addEventListener('click', () => {
+  document.getElementById('cover').classList.add('hidden');
+  document.body.style.overflow = 'auto';
+});
+
+// ---- petals ----
+(function petals(){
+  const wrap = document.getElementById('petals');
+  const colors = ['#e7abae','#cda255','#f7eee1'];
+  for(let i=0;i<22;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    const size = 6 + Math.random()*8;
+    p.style.left = Math.random()*100+'vw';
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.borderRadius = '50% 0 50% 50%';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (10 + Math.random()*14)+'s';
+    p.style.animationDelay = (Math.random()*14)+'s';
+    wrap.appendChild(p);
+  }
+})();
+
+// ---- live counter ----
+function pad(n){ return String(n).padStart(2,'0'); }
+function tick(){
+  const now = new Date();
+  let diffMs = now - START_DATE;
+  const totalSec = Math.floor(diffMs/1000);
+  const years = now.getFullYear() - START_DATE.getFullYear() -
+    ((now.getMonth() < START_DATE.getMonth() ||
+     (now.getMonth()===START_DATE.getMonth() && now.getDate()<START_DATE.getDate())) ? 1 : 0);
+  const anniv = new Date(START_DATE);
+  anniv.setFullYear(START_DATE.getFullYear() + years);
+  const daysSinceAnniv = Math.floor((now - anniv)/86400000);
+  const h = Math.floor((totalSec % 86400)/3600);
+  const m = Math.floor((totalSec % 3600)/60);
+  const s = totalSec % 60;
+  document.getElementById('c-y').textContent = years;
+  document.getElementById('c-d').textContent = daysSinceAnniv;
+  document.getElementById('c-h').textContent = pad(h);
+  document.getElementById('c-m').textContent = pad(m);
+  document.getElementById('c-s').textContent = pad(s);
+}
+tick(); setInterval(tick, 1000);
+
+// ---- flip cards + vine blooms ----
+const cardsWrap = document.getElementById('cards');
+REASONS.forEach((r,i) => {
+  const el = document.createElement('div');
+  el.className = 'flip';
+  el.innerHTML = `
+    <div class="flip-inner">
+      <div class="face front">
+        <div class="bud">🌸</div>
+        <div class="yr">${r.yr}</div>
+        <div class="tap">tap to reveal</div>
+      </div>
+      <div class="face back">${r.text}</div>
+    </div>`;
+  el.addEventListener('click', () => el.classList.toggle('flipped'));
+  cardsWrap.appendChild(el);
+});
+
+// vine buds
+const vine = document.getElementById('vine');
+const bloomYs = [40,175,310,445,580,715,850];
+bloomYs.forEach((y,i) => {
+  const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx', 23 + (i%2===0? -8:8));
+  c.setAttribute('cy', y);
+  c.setAttribute('r', 0);
+  c.setAttribute('fill', '#e7abae');
+  c.dataset.idx = i;
+  vine.appendChild(c);
+});
+const buds = vine.querySelectorAll('circle[data-idx]');
+const cardEls = cardsWrap.querySelectorAll('.flip');
+if('IntersectionObserver' in window){
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        const idx = [...cardEls].indexOf(e.target);
+        if(idx > -1 && buds[idx]){
+          buds[idx].setAttribute('r', 6);
+          buds[idx].style.transition = 'r .6s ease';
+        }
+      }
+    });
+  }, {threshold:.5});
+  cardEls.forEach(c => obs.observe(c));
+}
+
+// ---- wheel ----
+const canvas = document.getElementById('wheel');
+const ctx = canvas.getContext('2d');
+const segColors = ['#3a0f1c','#57202f'];
+const segAngle = (Math.PI*2) / DATE_IDEAS.length;
+
+function drawWheel(rotation=0){
+  const r = canvas.width/2;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  ctx.translate(r,r);
+  ctx.rotate(rotation);
+  DATE_IDEAS.forEach((label,i) => {
+    const start = i*segAngle;
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.arc(0,0,r,start,start+segAngle);
+    ctx.closePath();
+    ctx.fillStyle = segColors[i%2];
+    ctx.fill();
+    ctx.save();
+    ctx.rotate(start + segAngle/2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#f7eee1';
+    ctx.font = '13px Jost, sans-serif';
+    ctx.fillText(label, r-14, 5);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+drawWheel();
+
+let currentRotation = 0;
+let spinning = false;
+document.getElementById('spinBtn').addEventListener('click', () => {
+  if(spinning) return;
+  spinning = true;
+  const btn = document.getElementById('spinBtn');
+  btn.disabled = true;
+  const extraSpins = 5 + Math.random()*3;
+  const randomStop = Math.random()*Math.PI*2;
+  const targetRotation = currentRotation + extraSpins*Math.PI*2 + randomStop;
+
+  canvas.style.transform = `rotate(${targetRotation}rad)`;
+  currentRotation = targetRotation % (Math.PI*2);
+
+  setTimeout(() => {
+    // figure out which segment is under the pointer (top, -90deg / -PI/2)
+    const normalized = ((Math.PI*2) - (currentRotation % (Math.PI*2)) + Math.PI*2 - Math.PI/2) % (Math.PI*2);
+    const index = Math.floor(normalized / segAngle) % DATE_IDEAS.length;
+    document.getElementById('wheelResult').textContent = "Tonight's pick: " + DATE_IDEAS[index];
+    spinning = false;
+    btn.disabled = false;
+  }, 4300);
+});
+</script>
+</body>
+</html>
